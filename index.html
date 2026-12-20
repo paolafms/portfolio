@@ -1007,6 +1007,33 @@
             gap: 32px;
         }
 
+        .projetos-mais {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .projetos-mais:not([hidden]) {
+                display: flex;
+                justify-content: center;
+                margin-top: 24px;
+            }
+
+            #mostrarMaisProjetos:hover,
+            #mostrarMaisProjetos:active,
+            #mostrarMaisProjetos:focus {
+                background: transparent;
+                color: var(--primary);
+                border-color: var(--primary);
+                transform: none;
+                box-shadow: none;
+            }
+
+            #mostrarMaisProjetos:focus-visible {
+                outline: 2px solid var(--primary);
+                outline-offset: 3px;
+            }
+        }
+
         .projeto-card {
             background: rgba(255, 255, 255, 0.03);
             border-radius: var(--radius-card);
@@ -1755,9 +1782,15 @@
         }
 
         @media (max-width: 768px) {
+            html {
+                overflow-x: hidden;
+                overscroll-behavior-x: none;
+            }
+
             .filtros {
                 flex-wrap: nowrap;
                 overflow-x: auto;
+                overscroll-behavior-x: contain;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
                 padding-bottom: 4px;
@@ -2744,6 +2777,11 @@
                     </div>
                 </div>
             </div>
+            <div class="projetos-mais" id="projetosMais" hidden>
+                <button type="button" class="btn btn-outline-primary btn-sm" id="mostrarMaisProjetos" aria-controls="projetosGrid">
+                    <span translate="no" class="notranslate" data-pt="Mostrar mais" data-en="Show more">Mostrar mais</span>
+                </button>
+            </div>
         </div>
     </section>
 
@@ -3316,6 +3354,55 @@
         const projectsGrid = document.getElementById('projetosGrid');
         const projectCards = projectsGrid.querySelectorAll('.projeto-card');
         let filterTimeout = null;
+        const mobileProjects = window.matchMedia('(max-width: 768px)');
+        const projectsMore = document.getElementById('projetosMais');
+        const showMoreProjects = document.getElementById('mostrarMaisProjetos');
+        const projectsPerPage = 4;
+        let projectFilter = 'todos';
+        let projectLimit = projectsPerPage;
+
+        function applyProjectVisibility() {
+            const matches = Array.from(projectCards).filter(card =>
+                projectFilter === 'todos' || card.dataset.categoria === projectFilter
+            );
+            const visible = mobileProjects.matches ? matches.slice(0, projectLimit) : matches;
+            const visibleCards = new Set(visible);
+
+            projectCards.forEach(card => {
+                card.style.display = visibleCards.has(card) ? '' : 'none';
+            });
+
+            projectsMore.hidden = !mobileProjects.matches || matches.length <= projectLimit;
+            return visible;
+        }
+
+        function revealVisibleProjects() {
+            projectCards.forEach(card => {
+                if (card.style.display !== 'none') {
+                    card.style.opacity = '1';
+                    card.style.transform = 'scale(1)';
+                }
+            });
+        }
+
+        showMoreProjects.addEventListener('click', () => {
+            const previousLimit = projectLimit;
+            projectLimit += projectsPerPage;
+            const visible = applyProjectVisibility();
+            revealVisibleProjects();
+
+            if (projectsMore.hidden && document.activeElement === showMoreProjects) {
+                visible[previousLimit]?.querySelector('button')?.focus({ preventScroll: true });
+            }
+        });
+
+        mobileProjects.addEventListener('change', () => {
+            if (filterTimeout !== null) return;
+            applyProjectVisibility();
+            revealVisibleProjects();
+        });
+
+        applyProjectVisibility();
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', function() {
@@ -3326,9 +3413,11 @@
                 this.classList.add('active');
                 this.setAttribute('aria-selected', 'true');
 
-                const filter = this.dataset.filter;
+                projectFilter = this.dataset.filter;
+                projectLimit = projectsPerPage;
+                showMoreProjects.disabled = true;
 
-                if (filterTimeout) clearTimeout(filterTimeout);
+                if (filterTimeout !== null) clearTimeout(filterTimeout);
 
                 // Passo 1: tudo some
                 projectCards.forEach(card => {
@@ -3338,21 +3427,13 @@
 
                 // Passo 2: após fade-out, reorganiza o grid
                 filterTimeout = setTimeout(() => {
-                    projectCards.forEach(card => {
-                        const categoria = card.dataset.categoria;
-                        card.style.display = (filter === 'todos' || categoria === filter) ? '' : 'none';
-                    });
+                    applyProjectVisibility();
+                    filterTimeout = null;
+                    showMoreProjects.disabled = false;
 
                     // Passo 3: os cards certos aparecem
                     requestAnimationFrame(() => {
-                        requestAnimationFrame(() => {
-                            projectCards.forEach(card => {
-                                if (card.style.display !== 'none') {
-                                    card.style.opacity = '1';
-                                    card.style.transform = 'scale(1)';
-                                }
-                            });
-                        });
+                        requestAnimationFrame(revealVisibleProjects);
                     });
                 }, 300);
             });
