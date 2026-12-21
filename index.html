@@ -1486,6 +1486,80 @@
             opacity: 0.88;
         }
 
+
+        /* ===== CRM WL — GALERIA DO CASE ===== */
+        .wl-case-gallery {
+            width: 100%;
+            min-width: 0;
+            margin-top: 12px;
+        }
+        .wl-case-gallery .wl-gallery-image {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            object-fit: contain;
+            display: block;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            background: var(--bg-dark);
+            touch-action: pan-y;
+        }
+        .wl-client-gallery .wl-gallery-image { aspect-ratio: 1915 / 865; }
+        .wl-gallery-controls {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr) 44px;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .wl-gallery-arrow {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 1px solid rgba(29,158,117,0.45);
+            background: rgba(29,158,117,0.08);
+            color: var(--text-white);
+            cursor: pointer;
+            font: inherit;
+        }
+        .wl-gallery-arrow:hover {
+            background: rgba(29,158,117,0.24);
+        }
+        .wl-gallery-arrow:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+        .wl-gallery-arrow:disabled {
+            opacity: .4;
+            cursor: default;
+        }
+        .wl-gallery-caption {
+            display: grid;
+            gap: 3px;
+            text-align: center;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            color: var(--text-light);
+            font-size: .9rem;
+        }
+        .wl-gallery-description {
+            margin-top: 12px;
+            color: var(--text-light);
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+        .wl-gallery-caption small {
+            color: var(--text-light);
+            opacity: .7;
+            font-size: .8rem;
+        }
+        @media (max-width: 480px) {
+            .wl-gallery-controls { gap: 8px; }
+            .wl-gallery-caption { font-size: .8rem; }
+        }
+
         /* ===== CONTATO ===== */
         .contato-grid {
             display: grid;
@@ -2601,6 +2675,22 @@
             </div>
 
             <div class="projetos-grid" id="projetosGrid">
+                <!-- CRM White-label -->
+                <div class="projeto-card fade-up" data-categoria="saas">
+                    <div class="projeto-thumbnail">
+                        <span class="thumb-label">SaaS</span>
+                        <img src="assets/capacrm.png" alt="CRM White-label — Login" />
+                    </div>
+                    <div class="projeto-info">
+                        <span class="categoria">SaaS</span>
+                        <h3 class="notranslate" translate="no" data-pt="CRM · Gestão de Vendas e Atendimento" data-en="CRM · Sales and Customer Service Management">CRM · Gestão de Vendas e Atendimento</h3>
+                        <p class="notranslate" translate="no" data-pt="Plataforma de gestão comercial em operação, utilizada por empresas de diferentes segmentos." data-en="A live sales management platform used by businesses across different industries.">Plataforma de gestão comercial em operação, utilizada por empresas de diferentes segmentos.</p>
+                        <button class="btn btn-outline-primary btn-sm" onclick="openCase(11)" aria-label="Ver case: CRM · Gestão de Vendas e Atendimento">
+                            <i class="fas fa-arrow-right"></i> <span class="notranslate" translate="no" data-pt="Ver Case" data-en="View Case">Ver Case</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Card 1 - TalentOS -->
                 <div class="projeto-card fade-up" data-categoria="saas">
                     <div class="projeto-thumbnail">
@@ -2879,13 +2969,7 @@
                 { title: 'Objetivo do Projeto', content: 'Projetar uma interface SaaS complexa e funcional que demonstre domínio em UX de produtos digitais corporativos, incluindo dashboards, tabelas de dados, kanban, formulários, overlays e prototipagem avançada.' },
                 { title: 'Processo UX/UI', content: '1. Definição de escopo a partir de wireframe de referência e análise de padrões de interfaces SaaS corporativas<br>2. Criação do Design System (tokens, tipografia, componentes)<br>3. Desenvolvimento das telas em alta fidelidade<br>4. Prototipagem interativa com fluxo completo de navegação' },
                 { title: 'Design System', content: '• Tipografia: Inter · Escala 1.25<br>• Paleta: Roxo escuro como primário (#3D1F6E), sidebar escura (#1A1A2E), fundo claro (#F8F8FA)<br>• Componentes: Avatar, Badge, Button, Input, Card/Kanban, Nav Item, Stat Card' },
-                { title: 'Dashboard', content: 'Visão geral com métricas principais, atividade recente e próximas entrevistas agendadas.', image: 'Dashboard.png' },
-                { title: 'Vagas — Kanban', content: 'Pipeline de candidatos organizado por etapa: Triagem → Teste Técnico → Entrevista RH → Entrevista Final → Oferta.', image: 'Vagas.png' },
-                { title: 'Perfil do Candidato', content: 'Drawer lateral com 3 abas (Info/Currículo, Avaliações, Timeline) e scroll interno, mantendo o contexto do kanban visível.', image: 'Demonstração-Drawer.png' },
-                { title: 'Cadastro de Candidato', content: 'Formulário de cadastro manual de candidato externo, com campos organizados por seções.', image: 'Cadastro-Candidato.png' },
-                { title: 'Métricas', content: 'Gráfico de barras (candidatos por etapa) e gráfico de linha (contratações por mês) para decisões baseadas em dados.', image: 'Metricas.png' },
-                { title: 'Cadastro de Vagas', content: 'Formulário de criação de nova vaga com campos de cargo, departamento, requisitos e etapas do processo seletivo.', image: 'Cadastro-Vagas.png' },
-                { title: 'Overlays e Modais', content: '• Drawer do candidato com scrollbar funcional<br>• Modal "Agendar Entrevista" como sobreposição centralizada', image: 'Modal-Agendar-Entrevista.png' },
+                {"title": "Telas do produto", "content": "", "gallery": [{"src": "assets/Dashboard.png", "pt": "Dashboard", "en": "Dashboard", "descriptionPT": "Visão geral com métricas principais, atividade recente e próximas entrevistas agendadas.", "descriptionEN": "Overview with key metrics, recent activity, and upcoming scheduled interviews."}, {"src": "assets/Vagas.png", "pt": "Vagas — Kanban", "en": "Jobs — Kanban", "descriptionPT": "Pipeline de candidatos organizado por etapa: Triagem → Teste Técnico → Entrevista RH → Entrevista Final → Oferta.", "descriptionEN": "Candidate pipeline organized by stage: Screening → Technical Test → HR Interview → Final Interview → Offer."}, {"src": "assets/Demonstração-Drawer.png", "pt": "Perfil do Candidato", "en": "Candidate Profile", "descriptionPT": "Drawer lateral com 3 abas (Info/Currículo, Avaliações, Timeline) e scroll interno, mantendo o contexto do kanban visível.", "descriptionEN": "Side drawer with 3 tabs (Info/Resume, Evaluations, Timeline) and internal scroll, keeping the kanban context visible."}, {"src": "assets/Cadastro-Candidato.png", "pt": "Cadastro de Candidato", "en": "Candidate Registration", "descriptionPT": "Formulário de cadastro manual de candidato externo, com campos organizados por seções.", "descriptionEN": "Manual registration form for external candidates, with fields organized by sections."}, {"src": "assets/Metricas.png", "pt": "Métricas", "en": "Metrics", "descriptionPT": "Gráfico de barras (candidatos por etapa) e gráfico de linha (contratações por mês) para decisões baseadas em dados.", "descriptionEN": "Bar chart (candidates by stage) and line chart (monthly hires) for data-driven decisions."}, {"src": "assets/Cadastro-Vagas.png", "pt": "Cadastro de Vagas", "en": "Job Registration", "descriptionPT": "Formulário de criação de nova vaga com campos de cargo, departamento, requisitos e etapas do processo seletivo.", "descriptionEN": "Form for creating a new job opening with fields for role, department, requirements, and hiring process stages."}, {"src": "assets/Modal-Agendar-Entrevista.png", "pt": "Overlays e Modais", "en": "Overlays & Modals", "descriptionPT": "O drawer do candidato possui rolagem interna funcional, e o modal de agendamento de entrevista aparece como uma sobreposição centralizada.", "descriptionEN": "The candidate drawer features functional internal scrolling, and the interview scheduling modal appears as a centered overlay."}]},
                 { title: 'Fluxo de Navegação', content: '• Dashboard → Vagas → Perfil do Candidato → Modal Agendar Entrevista<br>• Dashboard → Cadastro de Vagas → Vagas<br>• Dashboard → Candidatos → Perfil do Candidato<br>• Candidatos → Cadastro de Candidato → Candidatos<br>• Dashboard → Calendário → Perfil do Candidato<br>• Navegação livre entre todas as telas pela sidebar' },
                 { title: 'Decisões de Design', content: '• Light mode com sidebar escura cria contraste e hierarquia visual sem sobrecarregar a interface<br>• Roxo escuro como primário diferencia o produto do azul padrão corporativo mantendo seriedade<br>• Drawer em vez de tela separada para o perfil do candidato mantém o contexto do kanban visível<br>• Modal como sobreposição para agendamento segue o padrão de produtos SaaS reais<br>• Scrollbar visível no drawer indica conteúdo adicional sem truncar informações do candidato' },
                 { title: 'Status do Projeto', content: 'Concluído · Agosto 2026', figma: 'https://www.figma.com/design/1BpfUobYSutCRN8lDfZt5t/ATS--Saas?node-id=13-67&t=dCEG6fmA5jNzHcvU-1' }
@@ -3071,7 +3155,178 @@
                 { title: 'Decisões de UX/UI', content: '• Hero com proposta de valor clara e CTA direto para o diagnóstico gratuito<br>• Seção "Para quem é" para qualificar o público e filtrar o lead certo logo no início<br>• Comparativo "Antes e Depois da Bão Digital" para comunicar a transformação de forma visual<br>• Números e avaliações em destaque (+200 projetos, nota 5.0 no Google) para reforçar credibilidade<br>• Blog com artigos gerados semanalmente de forma automática e organizados por categoria (Marketing Digital, Vendas, CRM, IA e Conteúdo) para atrair e nutrir leads<br>• CTA de WhatsApp em múltiplos pontos, com mensagem pré-preenchida, para reduzir atrito no contato' },
                 { title: 'Resultado', content: 'Site no ar em <a href="https://blog.baodigital.com.br/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline;">Bão Digital</a>. Empresa com presença digital estruturada, blog ativo com artigos publicados e canal de contato direto via WhatsApp integrado ao site.', image: 'blog.png' }
             ]
-        }];
+        }, {
+    "id": 11,
+    "titulo": "CRM · Gestão de Vendas e Atendimento",
+    "categoria": "SaaS",
+    "ferramentas": "Figma | Codex",
+    "banner": "assets/capacrm.png",
+    "sections": [
+        {
+            "title": "Visão Geral",
+            "content": "O CRM white-label da Bão Digital centraliza o atendimento via WhatsApp, gerencia leads e oportunidades em um Kanban, organiza tarefas e mensagens agendadas e acompanha vendas, metas e indicadores de desempenho. A plataforma está disponível por assinatura para empresas de diferentes segmentos e já atende clientes dos setores de estamparia, veículos e colchões."
+        },
+        {
+            "title": "Problema e objetivo",
+            "content": "O CRM centraliza a operação comercial e facilita o acompanhamento das etapas de venda, dos atendimentos e dos resultados. O objetivo do projeto de UX/UI foi representar essa experiência em alta fidelidade e definir padrões reutilizáveis para uma interface consistente."
+        },
+        {
+            "title": "Processo UX/UI",
+            "content": "• Análise da interface e dos fluxos do CRM<br>• Organização das telas e dos estados de interação<br>• Criação do Design System e das telas em alta fidelidade no Figma<br>• Prototipagem da navegação, dos modais e dos estados de interação nos temas claro e escuro, com o auxílio do Codex."
+        },
+        {
+            "title": "Design System e decisões de design",
+            "content": "• Tipografia Inter e variáveis semânticas de cor para os dois temas<br>• Componentes reutilizáveis e Auto Layout para tabelas, cards, filtros e formulários<br>• Navegação lateral e organização por etapas no Kanban<br>• Ações e estados visuais consistentes para facilitar o acompanhamento comercial."
+        },
+        {
+            "title": "Telas do produto",
+            "content": "Confira as 23 visualizações da interface no tema claro, incluindo Login, Kanban, Conversas, Tarefas, Contatos, Agenda, Vendas ganhas, Leads perdidos, Desempenho e Configurações.",
+            "gallery": [
+                {
+                    "src": "assets/crm-wl/01-login.png",
+                    "pt": "Login",
+                    "en": "Login"
+                },
+                {
+                    "src": "assets/crm-wl/02-kanban.png",
+                    "pt": "CRM — Kanban",
+                    "en": "CRM — Kanban"
+                },
+                {
+                    "src": "assets/crm-wl/03-conversas.png",
+                    "pt": "Conversas",
+                    "en": "Conversations"
+                },
+                {
+                    "src": "assets/crm-wl/04-tarefas-colunas.png",
+                    "pt": "Tarefas — Colunas",
+                    "en": "Tasks — Board"
+                },
+                {
+                    "src": "assets/crm-wl/05-tarefas-lista.png",
+                    "pt": "Tarefas — Lista",
+                    "en": "Tasks — List"
+                },
+                {
+                    "src": "assets/crm-wl/06-contatos.png",
+                    "pt": "Contatos",
+                    "en": "Contacts"
+                },
+                {
+                    "src": "assets/crm-wl/07-agenda-mes.png",
+                    "pt": "Agenda — Mês",
+                    "en": "Schedule — Month"
+                },
+                {
+                    "src": "assets/crm-wl/08-agenda-dia.png",
+                    "pt": "Agenda — Dia",
+                    "en": "Schedule — Day"
+                },
+                {
+                    "src": "assets/crm-wl/09-agenda-lista.png",
+                    "pt": "Agenda — Lista",
+                    "en": "Schedule — List"
+                },
+                {
+                    "src": "assets/crm-wl/10-vendas-ganhas.png",
+                    "pt": "Vendas ganhas",
+                    "en": "Won sales"
+                },
+                {
+                    "src": "assets/crm-wl/11-leads-perdidos.png",
+                    "pt": "Leads perdidos",
+                    "en": "Lost leads"
+                },
+                {
+                    "src": "assets/crm-wl/12-desempenho-visao-geral.png",
+                    "pt": "Desempenho — Visão geral",
+                    "en": "Performance — Overview"
+                },
+                {
+                    "src": "assets/crm-wl/13-desempenho-metas-resultados.png",
+                    "pt": "Desempenho — Metas e resultados",
+                    "en": "Performance — Goals and results"
+                },
+                {
+                    "src": "assets/crm-wl/14-desempenho-meus-paineis.png",
+                    "pt": "Desempenho — Meus painéis",
+                    "en": "Performance — My dashboards"
+                },
+                {
+                    "src": "assets/crm-wl/15-configuracoes-usuarios.png",
+                    "pt": "Configurações — Usuários",
+                    "en": "Settings — Users"
+                },
+                {
+                    "src": "assets/crm-wl/16-configuracoes-whatsapp.png",
+                    "pt": "Configurações — WhatsApp",
+                    "en": "Settings — WhatsApp"
+                },
+                {
+                    "src": "assets/crm-wl/17-configuracoes-comissao.png",
+                    "pt": "Configurações — Comissão",
+                    "en": "Settings — Commission"
+                },
+                {
+                    "src": "assets/crm-wl/18-configuracoes-produtos.png",
+                    "pt": "Configurações — Produtos",
+                    "en": "Settings — Products"
+                },
+                {
+                    "src": "assets/crm-wl/19-configuracoes-cadencias.png",
+                    "pt": "Configurações — Cadências",
+                    "en": "Settings — Cadences"
+                },
+                {
+                    "src": "assets/crm-wl/20-configuracoes-campos.png",
+                    "pt": "Configurações — Campos",
+                    "en": "Settings — Fields"
+                },
+                {
+                    "src": "assets/crm-wl/21-configuracoes-motivos.png",
+                    "pt": "Configurações — Motivos",
+                    "en": "Settings — Reasons"
+                },
+                {
+                    "src": "assets/crm-wl/22-configuracoes-reguas.png",
+                    "pt": "Configurações — Réguas",
+                    "en": "Settings — Follow-up rules"
+                },
+                {
+                    "src": "assets/crm-wl/23-configuracoes-cores.png",
+                    "pt": "Configurações — Cores",
+                    "en": "Settings — Colors"
+                }
+            ]
+        },
+        {
+            "title": "Status do Projeto",
+            "content": "O CRM já está em operação para clientes dos segmentos de estamparia, veículos e colchões. O protótipo de alta fidelidade no Figma apresenta a interface do proprietário com dados fictícios, temas claro e escuro e navegação interativa.",
+            "figma": "https://www.figma.com/design/BErM2NwnwbUOpDpL8ur4jv/CRM-White-label?node-id=75-74560",
+            "gallery": [
+                {
+                    "src": "assets/crm-wl/stampar.png",
+                    "pt": "Stampar Têxtil",
+                    "en": "Stampar Têxtil"
+                },
+                {
+                    "src": "assets/crm-wl/souza.png",
+                    "pt": "Souza Veículos",
+                    "en": "Souza Veículos"
+                },
+                {
+                    "src": "assets/crm-wl/realcrm.png",
+                    "pt": "Real Colchões e Interiores",
+                    "en": "Real Colchões e Interiores"
+                }
+            ],
+            "galleryLabel": {
+                "pt": "Implantações em clientes",
+                "en": "Client implementations"
+            }
+        }
+    ]
+}];
 
         // ===== EN TRANSLATIONS =====
         const projectsDataEN = [{
@@ -3083,13 +3338,7 @@
                 { titleEN: 'Project Goal', contentEN: 'Design a complex, functional SaaS interface that demonstrates mastery of UX for corporate digital products, including dashboards, data tables, kanban boards, forms, overlays, and advanced prototyping.' },
                 { titleEN: 'UX/UI Process', contentEN: '1. Scope definition based on reference wireframe and analysis of corporate SaaS interface patterns<br>2. Design System creation (tokens, typography, components)<br>3. High-fidelity screen development<br>4. Interactive prototyping with complete navigation flow' },
                 { titleEN: 'Design System', contentEN: '• Typography: Inter · Scale 1.25<br>• Palette: Dark purple as primary (#3D1F6E), dark sidebar (#1A1A2E), light background (#F8F8FA)<br>• Components: Avatar, Badge, Button, Input, Card/Kanban, Nav Item, Stat Card' },
-                { titleEN: 'Dashboard', contentEN: 'Overview with key metrics, recent activity, and upcoming scheduled interviews.' },
-                { titleEN: 'Jobs — Kanban', contentEN: 'Candidate pipeline organized by stage: Screening → Technical Test → HR Interview → Final Interview → Offer.' },
-                { titleEN: 'Candidate Profile', contentEN: 'Side drawer with 3 tabs (Info/Resume, Evaluations, Timeline) and internal scroll, keeping the kanban context visible.' },
-                { titleEN: 'Candidate Registration', contentEN: 'Manual registration form for external candidates, with fields organized by sections.' },
-                { titleEN: 'Metrics', contentEN: 'Bar chart (candidates by stage) and line chart (monthly hires) for data-driven decisions.' },
-                { titleEN: 'Job Registration', contentEN: 'Form for creating a new job opening with fields for role, department, requirements, and hiring process stages.' },
-                { titleEN: 'Overlays & Modals', contentEN: '• Candidate drawer with functional scrollbar<br>• "Schedule Interview" modal as centered overlay' },
+                {"titleEN": "Product Screens", "contentEN": ""},
                 { titleEN: 'Navigation Flow', contentEN: '• Dashboard → Jobs → Candidate Profile → Schedule Interview Modal<br>• Dashboard → Job Registration → Jobs<br>• Dashboard → Candidates → Candidate Profile<br>• Candidates → Candidate Registration → Candidates<br>• Dashboard → Calendar → Candidate Profile<br>• Free navigation between all screens via sidebar' },
                 { titleEN: 'Design Decisions', contentEN: '• Light mode with dark sidebar creates contrast and visual hierarchy without overwhelming the interface<br>• Dark purple as primary differentiates the product from standard corporate blue while maintaining seriousness<br>• Drawer instead of a separate screen for candidate profile keeps kanban context visible<br>• Modal as overlay for scheduling follows real SaaS product behavior<br>• Visible scrollbar in the drawer indicates additional content without truncating candidate information' },
                 { titleEN: 'Project Status', contentEN: 'Completed · August 2026' }
@@ -3250,8 +3499,111 @@
                 { titleEN: 'UX/UI Decisions', contentEN: '• Hero with a clear value proposition and a direct CTA to the free diagnostic<br>• "Who it’s for" section to qualify the audience and filter the right lead from the start<br>• "Before and After Bão Digital" comparison to communicate the transformation visually<br>• Highlighted numbers and reviews (200+ projects, 5.0 rating on Google) to reinforce credibility<br>• Blog with articles generated automatically every week and organized by category (Digital Marketing, Sales, CRM, AI and Content) to attract and nurture leads<br>• WhatsApp CTA at multiple points, with a pre-filled message, to reduce friction in making contact' },
                 { titleEN: 'Result', contentEN: 'Live at <a href="https://blog.baodigital.com.br/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline;">Bão Digital</a>. Company with a structured digital presence, an active blog with published articles and a direct contact channel via WhatsApp integrated into the site.' }
             ]
-        }];
+        }, {
+    "tituloEN": "CRM · Sales and Customer Service Management",
+    "categoriaEN": "SaaS",
+    "sections": [
+        {
+            "titleEN": "Overview",
+            "contentEN": "Bão Digital’s white-label CRM centralizes customer service via WhatsApp, manages leads and opportunities through a Kanban board, organizes tasks and scheduled messages, and tracks sales, goals, and performance metrics. The platform is available by subscription to businesses across different industries and already serves clients in the textile printing, automotive, and mattress sectors."
+        },
+        {
+            "titleEN": "Problem and Goal",
+            "contentEN": "The CRM centralizes sales operations and provides visibility into sales stages, customer interactions, and results. The UX/UI goal was to represent this experience in high fidelity and define reusable patterns for a consistent interface."
+        },
+        {
+            "titleEN": "UX/UI Process",
+            "contentEN": "• Reviewed the CRM interface and workflows<br>• Organized screens and interaction states<br>• Created a Design System and high-fidelity screens in Figma<br>• Prototyped navigation, dialogs, and interaction states in light and dark themes with support from Codex."
+        },
+        {
+            "titleEN": "Design System and Design Decisions",
+            "contentEN": "• Inter typography and semantic color variables for both themes<br>• Reusable components and Auto Layout for tables, cards, filters, and forms<br>• Sidebar navigation and stage-based Kanban organization<br>• Consistent actions and visual states to support sales follow-up."
+        },
+        {
+            "titleEN": "Product Screens",
+            "contentEN": "Explore 23 light-theme interface views, including Login, Kanban, Conversations, Tasks, Contacts, Schedule, Won Sales, Lost Leads, Performance, and Settings."
+        },
+        {
+            "titleEN": "Project Status",
+            "contentEN": "The CRM is already live for clients in the textile printing, automotive, and mattress industries. The high-fidelity Figma prototype presents the owner-facing interface with fictional data, light and dark themes, and interactive navigation."
+        }
+    ]
+}];
 
+
+
+        function renderWlGallery(slides, english, galleryLabel) {
+            const first = slides[0];
+            const label = galleryLabel ? (english ? galleryLabel.en : galleryLabel.pt) : (english ? 'Product screen gallery' : 'Galeria de telas do produto');
+            return `${galleryLabel ? `<div style="margin-top: 18px;"><strong>${label}</strong></div>` : ''}<div class="wl-case-gallery${galleryLabel ? ' wl-client-gallery' : ''}" role="region" aria-label="${label}" tabindex="0">
+                <img class="wl-gallery-image" src="${first.src}" alt="${english ? first.en : first.pt}" width="1440" height="900" draggable="false">
+                <div class="wl-gallery-controls">
+                    <button type="button" class="wl-gallery-arrow" data-gallery-step="-1" aria-label="${english ? 'Previous screen' : 'Tela anterior'}" disabled><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    <div class="wl-gallery-caption" aria-live="polite"><span></span><small></small></div>
+                    <button type="button" class="wl-gallery-arrow" data-gallery-step="1" aria-label="${english ? 'Next screen' : 'Próxima tela'}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+                ${first.descriptionPT ? '<div class="wl-gallery-description" aria-live="polite"></div>' : ''}
+            </div>`;
+        }
+
+        function initializeWlGallery(root, slides, english) {
+            const img = root.querySelector('.wl-gallery-image');
+            const title = root.querySelector('.wl-gallery-caption span');
+            const counter = root.querySelector('.wl-gallery-caption small');
+            const description = root.querySelector('.wl-gallery-description');
+            const prev = root.querySelector('[data-gallery-step="-1"]');
+            const next = root.querySelector('[data-gallery-step="1"]');
+            let current = 0;
+            let touchStart = null;
+            let lastSwipe = 0;
+
+            function show(index) {
+                current = Math.max(0, Math.min(slides.length - 1, index));
+                const entry = slides[current];
+                const name = english ? entry.en : entry.pt;
+                img.src = entry.src;
+                img.alt = name;
+                title.textContent = name;
+                if (description) {
+                    const value = english ? entry.descriptionEN : entry.descriptionPT;
+                    description.replaceChildren(...value.split('<br>').flatMap((line, i) => i ? [document.createElement('br'), document.createTextNode(line)] : [document.createTextNode(line)]));
+                }
+                counter.textContent = `${current + 1} / ${slides.length}`;
+                prev.disabled = current === 0;
+                next.disabled = current === slides.length - 1;
+            }
+
+            prev.addEventListener('click', () => show(current - 1));
+            next.addEventListener('click', () => show(current + 1));
+            root.addEventListener('keydown', event => {
+                if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+                    root.focus({preventScroll: true});
+                }
+            });
+            img.addEventListener('touchstart', event => {
+                if (event.touches.length === 1) {
+                    touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+                }
+            }, {passive: true});
+            img.addEventListener('touchend', event => {
+                if (!touchStart) return;
+                const touch = event.changedTouches[0];
+                const dx = touch.clientX - touchStart.x;
+                const dy = touch.clientY - touchStart.y;
+                touchStart = null;
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                    lastSwipe = Date.now();
+                    show(current + (dx < 0 ? 1 : -1));
+                }
+            }, {passive: true});
+            img.addEventListener('touchcancel', () => { touchStart = null; });
+            img.addEventListener('click', event => {
+                if (Date.now() - lastSwipe < 400) event.stopPropagation();
+            });
+            show(0);
+        }
 
         // ===== FUNÇÕES DO CASE =====
         function openCase(index) {
@@ -3272,6 +3624,10 @@
                 const imgSrc = (enSection && enSection.imageEN) ? enSection.imageEN : section.image;
                 if (imgSrc) {
                     contentHtml += `<div style="margin-top: 12px;"><img src="assets/${imgSrc}" alt="${title} - ${titulo}" style="width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06);" loading="eager" /></div>`;
+                }
+
+                if (section.gallery) {
+                    contentHtml += renderWlGallery(section.gallery, Boolean(enData), section.galleryLabel);
                 }
 
                 if (section.figma) {
@@ -3303,6 +3659,11 @@
                     ${sectionsHtml}
                 </div>
             `;
+
+            const gallerySections = data.sections.filter(section => section.gallery);
+            content.querySelectorAll('.wl-case-gallery').forEach((gallery, i) => {
+                initializeWlGallery(gallery, gallerySections[i].gallery, Boolean(enData));
+            });
 
             overlay.classList.add('active');
             document.body.style.overflow = 'hidden';
